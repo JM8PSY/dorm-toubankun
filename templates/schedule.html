@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>当番表一覧</title>
+    <style>
+        body { font-family: "Noto Sans JP", sans-serif; padding: 20px; background-color: #fff; color: #333; }
+        h1 { text-align: center; color: #444; }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+            background: #f4f4f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background-color: #f8f9fa; width: 15%; text-align: center; font-weight: bold; }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+        
+        .bath-col { width: 50%; }
+        .wash-col { width: 35%; }
+
+        button {
+            padding: 10px 20px; cursor: pointer; border-radius: 5px; border: none; font-weight: bold;
+        }
+        .print-btn { background-color: #28a745; color: white; margin-right: 10px; }
+        .back-btn { background-color: #6c757d; color: white; }
+
+        /* 印刷時の設定 */
+        @media print {
+            .controls { display: none; } /* ボタンエリアを隠す */
+            body { padding: 0; background-color: white; }
+            table { box-shadow: none; }
+            th { background-color: #eee !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="window.print()" class="print-btn">🖨️ このページを印刷</button>
+        <button onclick="location.href='/'" class="back-btn">🏠 管理画面に戻る</button>
+        <p style="margin-bottom:0; margin-top:10px; font-size: 0.9rem; color: #666;">
+            ※これは現在システムに保存されている確定スケジュールです。
+        </p>
+    </div>
+
+    <h1>月間当番予定表</h1>
+    
+    {% if schedule|length == 0 %}
+        <p style="text-align: center; color: red;">スケジュールデータがありません。管理者メニューから生成してください。</p>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>日付</th>
+                <th class="bath-col">風呂掃除 (3名)</th>
+                <th class="wash-col">洗濯槽 (1名)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in schedule %}
+            <tr>
+                <td>{{ row.date }}</td>
+                <td>{{ row.bath | safe }}</td>
+                <td>{{ row.wash | safe }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</body>
+</html>

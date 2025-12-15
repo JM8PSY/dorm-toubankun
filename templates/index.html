@@ -1,0 +1,57 @@
+<div class="admin-section">
+            <h3>管理者メニュー</h3>
+            <p><small>定期実行は自動で行われます。</small></p>
+            
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button onclick="generateThisMonth()" class="admin-btn" style="background-color: #17a2b8;">⚡ 今月分を生成 (今日～月末)</button>
+                
+                <button onclick="generateNextMonth()" class="admin-btn">🔧 翌月分を生成</button>
+                
+                <button onclick="testWebhook()" class="admin-btn" style="background-color: #5a6268;">🔔 通知テスト (今日)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 翌月生成
+        async function generateNextMonth() {
+            if(!confirm("【翌月分】のスケジュールを生成しますか？")) return;
+            await callApi('/api/admin/generate_schedule');
+        }
+
+        // 今月生成 (New!)
+        async function generateThisMonth() {
+            if(!confirm("【今月分 (今日～月末)】のスケジュールを生成しますか？\n※今日以降の既存データは上書きされます。")) return;
+            await callApi('/api/admin/generate_this_month');
+        }
+
+        // 共通API呼び出し関数
+        async function callApi(url) {
+            try {
+                const response = await fetch(url, {method: 'POST'});
+                const data = await response.json();
+                if(data.status === "ok") {
+                    alert("完了しました！");
+                    location.reload();
+                } else {
+                    alert("エラー: " + data.message);
+                }
+            } catch (e) {
+                alert("通信エラー: " + e);
+            }
+        }
+
+        // 通知テスト
+        async function testWebhook() {
+            if(!confirm("【テスト送信】今すぐDiscordに通知しますか？")) return;
+            try {
+                const response = await fetch('/api/admin/test_webhook', {method: 'POST'});
+                const data = await response.json();
+                alert(data.message);
+            } catch (e) {
+                alert("通信エラー: " + e);
+            }
+        }
+    </script>
+</body>
+</html>

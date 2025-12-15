@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="600">
+    <title>当番サイネージ</title>
+    <style>
+        body {
+            background-color: #222;
+            color: white;
+            font-family: "Noto Sans JP", sans-serif;
+            text-align: center;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 1vh; /* 外枠の余白 */
+            box-sizing: border-box;
+            overflow: hidden; /* スクロールバーを消す */
+            display: flex;
+            flex-direction: column; /* 上下に配置 */
+            gap: 2vh; /* 要素間の隙間 */
+        }
+
+        .duty-card {
+            background: #444;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* 垂直方向中央 */
+            align-items: center;     /* 水平方向中央 */
+            width: 100%;
+        }
+
+        /* 上の風呂当番エリア（画面の60%を使う） */
+        .bath {
+            flex: 6; 
+        }
+
+        /* 下の洗濯エリア（画面の40%を使う） */
+        .wash {
+            flex: 4;
+        }
+
+        /* タイトルの文字サイズ (画面高さの 5%) */
+        h1 {
+            font-size: 5vh; 
+            margin: 0;
+            margin-bottom: 2vh;
+            color: #aaa;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        /* 名前の文字サイズ (画面高さの 8%) */
+        /* 名前が長すぎたり人数が多くてもある程度収まるように調整 */
+        li {
+            font-size: 8vh; 
+            font-weight: bold;
+            line-height: 1.2;
+            white-space: nowrap; /* 折り返し禁止 */
+        }
+
+        .bath li { color: #4facfe; }
+        .wash li { color: #ff9a9e; }
+
+    </style>
+</head>
+<body>
+    <div class="duty-card bath">
+        <h1>♨️ 今日の風呂掃除</h1>
+        <ul>
+            {% for person in bath_duty %}
+            <li>{{ person }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="duty-card wash">
+        <h1>🌀 今日の洗濯槽掃除</h1>
+        <ul>
+            {% for person in wash_duty %}
+            <li>{{ person }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
